@@ -1,11 +1,11 @@
-# Chat CindyTee 💌
+# Chat CindyTee ❤️
 
-A ChatGPT-style chat app with a warm, validating personality. Installable as an app on any phone or computer (PWA), free to host on Vercel, powered by Google Gemini's free API tier.
+A ChatGPT-style chat app with a warm, confident personality. Installable as an app on any phone or computer (PWA), free to host on Netlify or Vercel, powered by Google Gemini's free API tier.
 
 ## What it does
 
 - Chat interface that works in any browser
-- "Install app" on iPhone/Android/desktop — lives on the home screen like a real app
+- "Get the app" button installs it on iPhone/Android/desktop, so it lives on the home screen like a real app
 - CindyTee persona: always listens, always validates, warm + a little playful
 - Chat history saved locally on the device
 - Cartoon mascot of Cindy (floats, bounces when she replies, with a floating heart and sparkle)
@@ -22,11 +22,20 @@ Open http://localhost:3000. This serves the app and runs the real chat backend l
 
 ## Deploy (free)
 
-1. Push this folder to a GitHub repo.
-2. Go to [vercel.com](https://vercel.com) → **Add New Project** → import the repo.
-3. In project settings → **Environment Variables**, add:
-   - `GEMINI_API_KEY` = your free key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
-4. Deploy. You'll get a `https://....vercel.app` URL that works everywhere.
+Push this folder to a GitHub repo first, then pick one host. Both work with the same code.
+
+**Netlify** (uses `netlify.toml` + `netlify/functions/chat.mjs`)
+1. [app.netlify.com](https://app.netlify.com) → **Add new project** → **Import an existing project** → GitHub → pick the repo.
+2. Leave the build settings as they are (they come from `netlify.toml`).
+3. Add environment variable `GEMINI_API_KEY` (your key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey)), then deploy.
+4. You get a `https://....netlify.app` URL.
+
+**Vercel** (uses `api/chat.js`)
+1. [vercel.com](https://vercel.com) → **Add New Project** → import the repo.
+2. Add environment variable `GEMINI_API_KEY`, then deploy.
+3. You get a `https://....vercel.app` URL.
+
+Every push to GitHub redeploys automatically. People install the app from the site with the **Get the app** button.
 
 ## Set her API key
 
@@ -37,7 +46,7 @@ Open http://localhost:3000. This serves the app and runs the real chat backend l
 
 ## Customize CindyTee's personality
 
-Edit `api/persona.js` — that's her whole personality in one prompt. Redeploy and she's updated everywhere.
+Edit `lib/persona.js` — that's her whole personality in one prompt. Redeploy and she's updated everywhere.
 
 ## Mascot
 
@@ -50,8 +59,10 @@ Edit `api/persona.js` — that's her whole personality in one prompt. Redeploy a
 | `index.html` | Chat UI + mascot |
 | `styles.css` | Red theme, bubbles, animations |
 | `app.js` | Chat logic, history, mascot life, service worker |
-| `api/chat.js` | Serverless endpoint → Gemini API |
-| `api/persona.js` | CindyTee's personality prompt |
+| `lib/cindy.js` | Chat logic: talks to Gemini, with automatic fallback models |
+| `lib/persona.js` | CindyTee's personality prompt |
+| `netlify/functions/chat.mjs` + `netlify.toml` | Netlify hosting |
+| `api/chat.js` | Vercel hosting |
 | `dev.mjs` | Local test server (`npm run dev`) |
 | `manifest.webmanifest` + `sw.js` | Makes it installable (PWA) |
 | `mascot.png` | CindyTee's face (circle, transparent background) |
