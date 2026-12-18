@@ -6,6 +6,12 @@
 [functions]
   node_bundler = "esbuild"
 
+# Correct file type so browsers recognise the app as installable
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+
 # Always fetch the newest service worker so app updates reach installed users
 [[headers]]
   for = "/sw.js"
