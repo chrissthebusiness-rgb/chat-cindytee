@@ -253,6 +253,18 @@ body {
 }
 .composer button:active { transform: scale(0.94); }
 
+.support-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--pink-deep);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 6px;
+}
+.support-link:hover { text-decoration: underline; }
+.support-link .heart { width: 11px; height: 11px; }
+
 .fineprint {
   text-align: center;
   font-size: 0.7rem;
