@@ -1,0 +1,13 @@
+# Netlify: the site is plain static files (no build step); the chat backend is netlify/functions/chat.mjs
+[build]
+  publish = "."
+  command = ""
+
+[functions]
+  node_bundler = "esbuild"
+
+# Always fetch the newest service worker so app updates reach installed users
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

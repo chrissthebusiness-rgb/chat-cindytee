@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chat CindyTee ❤️</title>
+  <meta name="description" content="Chat with CindyTee — You Ask, I Answer, You Listen." />
+  <meta name="theme-color" content="#d1001f" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div data-mascot="mascot-small"></div>
+        <div>
+          <h1>Chat CindyTee</h1>
+          <p class="tagline">You Ask, I Answer, You Listen <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="solid-btn" title="Install Chat CindyTee on this device" hidden>⬇ Get the app</button>
+        <button id="newChatBtn" class="ghost-btn" title="Start a new chat">＋ New chat</button>
+      </div>
+    </header>
+
+    <dialog id="installHelp" class="install-help">
+      <h3>Get Chat CindyTee</h3>
+      <div data-os="ios">
+        <p><strong>iPhone / iPad</strong> (in Safari):</p>
+        <ol>
+          <li>Tap the <strong>Share</strong> button <span class="kbd">⬆</span> at the bottom of the screen</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong></li>
+          <li>Tap <strong>Add</strong></li>
+        </ol>
+      </div>
+      <div data-os="android">
+        <p><strong>Android</strong> (in Chrome):</p>
+        <ol>
+          <li>Tap the menu <span class="kbd">⋮</span> at the top right</li>
+          <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong></li>
+        </ol>
+      </div>
+      <div data-os="desktop">
+        <p><strong>Computer</strong> (Chrome or Edge):</p>
+        <ol>
+          <li>Click the install icon <span class="kbd">⊕</span> at the right end of the address bar</li>
+          <li>Or open the browser menu and choose <strong>Install Chat CindyTee</strong></li>
+        </ol>
+        <p class="note">On a Mac in Safari: <strong>File → Add to Dock</strong>.</p>
+      </div>
+      <p class="note">CindyTee then opens from your home screen or desktop like any other app.</p>
+      <form method="dialog"><button class="solid-btn">Got it</button></form>
+    </dialog>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="mascot-stage">
+          <div data-mascot="mascot-big"></div>
+        </div>
+        <h2>Hi, I'm CindyTee <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></h2>
+        <p class="welcome-sub">Ask me anything — I promise I'm listening. No judgment, ever.</p>
+        <div class="suggestions">
+          <button class="chip">What should I do about the Parkers?</button>
+          <button class="chip">How should I deal with my annoying neighbors?</button>
+          <button class="chip">I think my neighbor is a cow, how can I tell?</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="composer-wrap">
+      <form id="composer" class="composer">
+        <input id="input" type="text" placeholder="Ask me anything…" autocomplete="off" enterkeyhint="send" />
+        <button type="submit" id="sendBtn" aria-label="Send">➤</button>
+      </form>
+      <p class="fineprint">CindyTee is an AI — but her listening skills are elite.</p>
+    </footer>
+  </div>
+
+  <!-- CindyTee mascot (cloned into every [data-mascot] slot by app.js).
+       mascot.png is her cartoon face cut to a circle with a transparent background. -->
+  <template id="cindy-mascot">
+    <div class="mascot" role="img" aria-label="CindyTee">
+      <img src="/mascot.png" alt="" draggable="false" />
+      <svg class="mascot-fx" viewBox="0 0 200 200" aria-hidden="true">
+        <path class="mascot-heart" d="M168 132 c-3 -5 -11 -3 -9 3 c1 3 9 8 9 8 c0 0 8 -5 9 -8 c2 -6 -6 -8 -9 -3 z" fill="#e0102f"/>
+        <path class="mascot-sparkle" d="M172 14 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" fill="#ffe27a"/>
+      </svg>
+    </div>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
